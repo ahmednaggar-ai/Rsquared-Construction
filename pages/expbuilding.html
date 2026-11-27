@@ -45,6 +45,7 @@ for(var fonts=document.cookie.split("advaggf"),i=0;i<fonts.length;i++){var font=
 //--><!]]>
 </script>
 <link type="text/css" rel="stylesheet" href="../assets/media/files/advagg_css/css__pcr_MZB2jY2IhtdBvnwHEPNSeSlAoisQWFIienBeL_I__Rw5YCCfcuQL_ZUn4Q23MJj7HWeN_bM4IAHooy6u2uQM__A0caSPzA-Z5WEI9OxVBXAHMcKSQjKWFRoC8aLQfcMkE.css" media="all" />
+<link type="text/css" rel="stylesheet" href="../assets/theme/rsquared/css/r2-header.css" media="all" />
   <script type="text/javascript" src="../assets/media/files/advagg_js/js__Sf69oY59ewlWCnykHQd4-avXg1K6K7PSE-Bu8aeuGBw__kRIDXLIRPekc-E_pXHQAigIZ4113AGE1-5VCfPVfD6o__A0caSPzA-Z5WEI9OxVBXAHMcKSQjKWFRoC8aLQfcMkE.js"></script>
 <script type="text/javascript" defer="defer" async="async" src="https://cdn.jsdelivr.net/gh/bramstein/fontfaceobserver@v2.3.0/fontfaceobserver.js"></script>
 <script type="text/javascript" src="../assets/media/files/advagg_js/js__E3u8USQplSZ5KJ7H1a04va3fLnxx2SBJ-VuwgI4-0Sk__AdhAFZ5QAk_VrKkFUOCnxJb9ANrhuWlKf15A7QHm14M__A0caSPzA-Z5WEI9OxVBXAHMcKSQjKWFRoC8aLQfcMkE.js" defer="defer" async="async"></script>
@@ -75,51 +76,45 @@ for(var fonts=document.cookie.split("advaggf"),i=0;i<fonts.length;i++){var font=
 <div id="wrapper" class="clearfix">
 
 
-    <!-- Header
+    <!-- Navbar
     ============================================= -->
-    <header id="header" class="full-header">
+    <header class="r2-nav" id="r2-nav">
+      <div class="r2-nav__inner">
+        <a class="r2-nav__brand" href="../index.html" aria-label="Rsquared Construction — home">
+          <span class="r2-nav__logo-wrap">
+            <img class="r2-nav__logo r2-nav__logo--dark" src="../assets/theme/rsquared/brand/logo.png" alt="" width="37" height="48">
+            <img class="r2-nav__logo r2-nav__logo--light" src="../assets/media/files/footer-logo white.png" alt="" width="37" height="48">
+          </span>
+          <span class="r2-nav__wordmark"><strong>RSQUARED</strong><span>Construction</span></span>
+        </a>
 
-      <div id="header-wrap">
+        <button class="r2-nav__toggle" type="button" aria-expanded="false" aria-controls="r2-nav-panel">
+          <span></span><span></span><span></span>
+          <b class="r2-visually-hidden">Open menu</b>
+        </button>
 
-        <div class="container clearfix">
-
-          <div id="primary-menu-trigger"><i class="icon-reorder"></i></div>
-
-            <!-- Logo
-          ============================================= -->
-          <div id="logo">
-            <a href="../index.html" class="standard-logo" data-dark-logo="../assets/theme/rsquared/brand/logo.png"><img src="../assets/theme/rsquared/brand/logo.png" alt="Canvas Logo"></a>
-          </div><!-- #logo end -->
-
-
-
-         <nav id="primary-menu">
-                   <!-- Primary Navigation
-          ============================================= -->
-                          
-<ul><li class=''><a href="../index.html">Home</a></li><li class='sub-menu no-link '><span class="sub-menu no-link nolink">Company</span><ul class="list-unstyled child-navigation"><li class=''><a href="chairmanmsg.html">Chairman's Message</a></li><li class=''><a href="visionmission.html">Vision, Mission And Values</a></li><li class=''><a href="profile.html">Profile</a></li><li class=''><a href="boarddirector.html">Board of Directors</a></li></ul></li>
-<!-- <li class='sub-menu no-link '><span class="sub-menu no-link nolink">Our Work</span><ul class="list-unstyled child-navigation"><li class=''><a href="expbuilding.html">Building</a></li><li class=''><li class=''><a href="expinfrastructure.html">Infrastructure</a></li></ul></li> -->
-<li class=''><a href="expinfrastructure.html">Our Work</a></li><li class=''><a href="news.html">Media</a></li><li class=''><a href="contact.html">Contact Us</a></li></ul>          
-            <!-- Top Search
-            ============================================= -->
-            <div id="top-search">
-              <a href="#" id="top-search-trigger"><i class="icon-search3"></i><i class="icon-line-cross"></i></a>
-                                  
-<form action="" method="post" id="search-block-form" accept-charset="UTF-8"><div>    <div class="form-item form-type-textfield form-item-search-block-form">
-  <label class="element-invisible" for="edit-search-block-form--2">Search </label>
- <input title="Enter the terms you wish to search for." class="form-control form-text" placeholder="Type &amp; Hit Enter.." type="text" id="edit-search-block-form--2" name="search_block_form" value="" size="" maxlength="128" />
-</div>
-<div class="form-actions form-wrapper" id="edit-actions"><div style="display:none;"><input type="submit" id="edit-submit" name="op" value="Search" class="form-submit" /></div></div><input type="hidden" name="form_build_id" value="form-NjsXTPEyaCFDFMvVif85aAJ24qBadCE3v62KjOWBRKw" />
-<input type="hidden" name="form_id" value="search_block_form" />
-</div></form>                          </div><!-- #top-search end -->
-
-          </nav><!-- #primary-menu end -->
-
-        </div>
-
+        <nav class="r2-nav__panel" id="r2-nav-panel" aria-label="Main">
+          <ul class="r2-nav__menu">
+            <li class="r2-nav__item"><a class="r2-nav__link" href="../index.html">Home</a></li>
+            <li class="r2-nav__item r2-nav__item--has-sub">
+              <button class="r2-nav__link" type="button" aria-expanded="false" aria-controls="r2-sub-company">Company <svg class="r2-nav__chev" viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 3.5 5 7l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+              <ul class="r2-nav__sub" id="r2-sub-company">
+                <li><a href="chairmanmsg.html">Chairman's Message</a></li>
+                <li><a href="visionmission.html">Vision, Mission &amp; Values</a></li>
+                <li><a href="profile.html">Profile</a></li>
+                <li><a href="boarddirector.html">Board of Directors</a></li>
+              </ul>
+            </li>
+            <li class="r2-nav__item"><a class="r2-nav__link" href="expinfrastructure.html" aria-current="page">Our Work</a></li>
+            <li class="r2-nav__item"><a class="r2-nav__link" href="news.html">Media</a></li>
+          </ul>
+          <div class="r2-nav__actions">
+            <a class="r2-nav__phone" href="tel:+20244875070"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.2 1.8 3.4 2.3c-.9.3-1.5 1.2-1.3 2.2.9 4.5 4.7 8.3 9.2 9.2 1 .2 1.9-.4 2.2-1.3l.5-1.8-3-1.6-1.4 1.4C7.9 9.7 6.3 8.1 5.6 6.4L7 5 5.2 1.8Z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>+202 4487 5070</a>
+            <a class="r2-btn r2-btn--primary r2-btn--sm" href="contact.html">Contact us <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          </div>
+        </nav>
       </div>
-
-    </header><!-- #header end -->
+    </header><!-- .r2-nav end -->
     
     
     <!-- Page Title
@@ -489,6 +484,7 @@ for(var fonts=document.cookie.split("advaggf"),i=0;i<fonts.length;i++){var font=
   <!-- Footer Scripts
   ============================================= -->
 <script type="text/javascript" src="../assets/theme/rsquared/js/functions.js"></script>
+<script type="text/javascript" src="../assets/theme/rsquared/js/r2-header.js" defer></script>
 
 </body>
 
