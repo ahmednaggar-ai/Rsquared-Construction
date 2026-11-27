@@ -12,7 +12,7 @@
 }
 .r2-exp a { text-decoration: none; color: inherit; }
 .r2-exp ul { list-style: none; margin: 0; padding: 0; }
-.r2-exp li { margin: 0; padding: 0; }
+.r2-exp :where(li) { margin: 0; padding: 0; }
 /* The legacy theme forces p{color:#333 !important; font-family:sans-serif !important; ...} */
 .r2-exp p { margin: 0; font-family: var(--r2-font) !important; font-weight: 400 !important; }
 

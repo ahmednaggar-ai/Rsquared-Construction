@@ -1,0 +1,162 @@
+/* ==========================================================================
+   Rsquared Construction — Contact page (r2-contact, r2-form)
+   Uses tokens from r2-header.css and the page header from r2-page.css.
+   ========================================================================== */
+
+.r2-contact, .r2-contact * { box-sizing: border-box; }
+.r2-contact ul { list-style: none; margin: 0; padding: 0; }
+.r2-contact :where(li) { margin: 0; padding: 0; }
+/* The legacy theme forces p{color:#333 !important; font-family:sans-serif !important; ...} */
+.r2-contact p { margin: 0; font-family: var(--r2-font) !important; font-weight: 400 !important; }
+.r2-contact address { font-style: normal; }
+
+.r2-contact { font-family: var(--r2-font); color: var(--r2-ink); background: var(--r2-white); padding: 0 0 clamp(64px, 8vw, 112px); }
+.r2-contact__wrap {
+  max-width: var(--r2-container); margin: 0 auto; padding: 0 var(--r2-gutter);
+  display: grid; grid-template-columns: 1.35fr 1fr; gap: clamp(28px, 4vw, 56px); align-items: start;
+}
+
+/* ---------- Form card ---------- */
+.r2-contact__formcard {
+  position: relative; z-index: 1;
+  margin-top: clamp(-72px, -6vw, -48px);
+  padding: clamp(28px, 4vw, 48px);
+  border-radius: 20px;
+  background: var(--r2-white);
+  box-shadow: 0 30px 60px -30px rgba(14, 18, 51, .45), 0 0 0 1px var(--r2-line);
+}
+.r2-contact .r2-contact__title, .r2-contact .r2-contact__subtitle {
+  margin: 0 0 10px !important;
+  font-family: var(--r2-font) !important;
+  font-size: clamp(24px, 2.4vw, 30px) !important; font-weight: 700 !important;
+  line-height: 1.2 !important;
+  letter-spacing: -.01em !important;
+  text-transform: none !important;
+  color: var(--r2-navy-deep) !important;
+}
+.r2-contact p.r2-contact__hint { margin-bottom: 28px; font-size: 14px !important; line-height: 1.6 !important; color: var(--r2-muted) !important; }
+.r2-contact__hint a { color: var(--r2-navy) !important; font-weight: 700; text-decoration: none; border-bottom: 1px solid var(--r2-orange); }
+
+.r2-form__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 20px; }
+.r2-form__field { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.r2-form__field--wide { grid-column: 1 / -1; }
+.r2-form label {
+  margin: 0;
+  font-size: 12px; font-weight: 700;
+  letter-spacing: .14em; text-transform: uppercase;
+  color: var(--r2-navy-deep);
+}
+.r2-form label span { color: #d4520c; }
+.r2-form label small { font-size: 11px; font-weight: 400; letter-spacing: .04em; text-transform: none; color: var(--r2-muted); }
+.r2-form input, .r2-form select, .r2-form textarea {
+  width: 100%;
+  margin: 0;
+  padding: 14px 16px;
+  border: 1.5px solid #dcdfee;
+  border-radius: 12px;
+  background-color: #f8f9fc;
+  font-family: var(--r2-font);
+  font-size: 16px; /* 16px stops iOS zooming into fields */
+  line-height: 1.4;
+  color: var(--r2-ink);
+  box-shadow: none;
+  transition: border-color .2s ease, background-color .2s ease, box-shadow .2s ease;
+  -webkit-appearance: none; appearance: none;
+}
+.r2-form select {
+  padding-right: 44px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M1.5 3.5 5 7l3.5-3.5' fill='none' stroke='%23273180' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 16px center; background-size: 12px;
+}
+.r2-form textarea { resize: vertical; min-height: 150px; }
+.r2-form input::placeholder, .r2-form textarea::placeholder { color: #9a9eb8; }
+.r2-form input:hover, .r2-form select:hover, .r2-form textarea:hover { border-color: #c3c8e0; }
+.r2-form input:focus, .r2-form select:focus, .r2-form textarea:focus {
+  outline: none;
+  border-color: var(--r2-navy);
+  background-color: var(--r2-white);
+  box-shadow: 0 0 0 4px rgba(39, 49, 128, .12);
+}
+.r2-form [aria-invalid="true"] { border-color: #c0392b; background-color: #fff7f6; }
+.r2-form [aria-invalid="true"]:focus { box-shadow: 0 0 0 4px rgba(192, 57, 43, .14); }
+.r2-form p.r2-form__error {
+  display: flex; align-items: center; gap: 6px;
+  font-size: 13px !important; line-height: 1.4 !important;
+  color: #b03224 !important;
+}
+.r2-form p.r2-form__error::before { content: '!'; display: inline-grid; place-items: center; width: 16px; height: 16px; border-radius: 50%; background: #c0392b; color: #fff; font-size: 11px; font-weight: 700; flex-shrink: 0; }
+.r2-form p.r2-form__error[hidden] { display: none; }
+
+.r2-form__actions { display: flex; align-items: center; flex-wrap: wrap; gap: 16px 24px; margin-top: 28px; }
+.r2-form .r2-btn { padding: 17px 30px; border: 0; cursor: pointer; }
+.r2-form .r2-btn svg { width: 17px; height: 17px; }
+.r2-form p.r2-form__status { flex: 1; min-width: 220px; font-size: 14px !important; line-height: 1.5 !important; color: var(--r2-muted) !important; }
+.r2-form p.r2-form__status.is-error { color: #b03224 !important; }
+.r2-form p.r2-form__status.is-ok { color: #1f6f43 !important; }
+.r2-form__status a { color: inherit !important; font-weight: 700; }
+
+/* ---------- Side column ---------- */
+.r2-contact__side { padding-top: clamp(32px, 4vw, 56px); }
+.r2-contact__quick { display: grid; gap: 12px; margin-bottom: 40px !important; }
+.r2-contact__quick a, .r2-contact__quick li > div {
+  display: flex; align-items: center; gap: 16px;
+  padding: 18px 20px;
+  border-radius: 14px;
+  background: #f5f6fb;
+  text-decoration: none;
+  color: var(--r2-navy-deep) !important;
+  font-size: 17px; font-weight: 700;
+  word-break: break-word;
+  transition: background-color .2s ease, box-shadow .2s ease, transform .2s var(--r2-ease);
+}
+.r2-contact__quick a:hover { background: var(--r2-white); box-shadow: 0 0 0 1px var(--r2-line), 0 16px 32px -20px rgba(14, 18, 51, .35); transform: translateY(-2px); }
+.r2-contact__quick a:focus-visible { outline: 3px solid var(--r2-orange); outline-offset: 2px; }
+.r2-contact__quick small { display: block; margin-bottom: 3px; font-size: 11px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--r2-muted); }
+
+.r2-contact__icon {
+  flex-shrink: 0;
+  display: grid; place-items: center;
+  width: 46px; height: 46px;
+  border-radius: 12px;
+  background: var(--r2-navy-deep);
+  color: var(--r2-orange);
+}
+.r2-contact__icon svg { width: 22px; height: 22px; }
+.r2-contact__quick a:hover .r2-contact__icon { background: var(--r2-orange); color: var(--r2-ink); }
+
+.r2-contact .r2-contact__subtitle { font-size: 13px !important; letter-spacing: .22em !important; text-transform: uppercase !important; color: var(--r2-navy) !important; margin-bottom: 18px !important; }
+.r2-contact__offices { display: grid; gap: 14px; }
+.r2-contact__offices li {
+  display: flex; gap: 16px; align-items: flex-start;
+  padding: 22px 22px 22px 20px;
+  border-radius: 14px;
+  box-shadow: 0 0 0 1px var(--r2-line);
+}
+.r2-contact__icon--pin { background: #f5f6fb; color: var(--r2-navy); }
+.r2-contact p.r2-contact__label { margin-bottom: 4px; font-size: 11px !important; font-weight: 700 !important; letter-spacing: .16em; text-transform: uppercase; color: #d4520c !important; }
+.r2-contact address { font-size: 15px; line-height: 1.6; color: var(--r2-ink); }
+.r2-contact__dir {
+  display: inline-flex; align-items: center; gap: 8px;
+  margin-top: 10px; padding-bottom: 3px;
+  font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+  text-decoration: none;
+  color: var(--r2-navy) !important;
+  border-bottom: 2px solid var(--r2-orange);
+}
+.r2-contact__dir svg { width: 14px; height: 14px; transition: transform .25s var(--r2-ease); }
+.r2-contact__dir:hover svg { transform: translateX(3px); }
+.r2-contact__dir:focus-visible { outline: 2px solid var(--r2-orange); outline-offset: 3px; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 991px) {
+  .r2-contact__wrap { grid-template-columns: 1fr; }
+  .r2-contact__side { padding-top: 0; }
+}
+@media (max-width: 560px) {
+  .r2-form__grid { grid-template-columns: 1fr; }
+  .r2-form .r2-btn { width: 100%; }
+  .r2-contact__quick a, .r2-contact__quick li > div { font-size: 15px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .r2-contact *, .r2-form * { transition: none !important; }
+}

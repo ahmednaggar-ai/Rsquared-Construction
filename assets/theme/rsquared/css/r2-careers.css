@@ -1,0 +1,180 @@
+/* ==========================================================================
+   Rsquared Construction — Careers page
+   Perks (r2-perks), disciplines + openings (r2-roles), process (r2-steps),
+   application form (reuses r2-contact / r2-form from r2-contact.css).
+   ========================================================================== */
+
+.r2-perks, .r2-perks *, .r2-roles, .r2-roles *, .r2-steps, .r2-steps * { box-sizing: border-box; }
+.r2-perks ul, .r2-roles ul, .r2-steps ol { list-style: none; margin: 0; padding: 0; }
+.r2-perks :where(li), .r2-roles :where(li), .r2-steps :where(li) { margin: 0; padding: 0; }
+/* The legacy theme forces p{color:#333 !important; font-family:sans-serif !important; ...} */
+.r2-perks p, .r2-roles p, .r2-steps p { margin: 0; font-family: var(--r2-font) !important; font-weight: 400 !important; }
+
+.r2-careers__jump { margin-top: 32px; padding: 17px 28px; }
+
+/* Shared heading bits */
+.r2-perks p.r2-perks__eyebrow, .r2-roles p.r2-roles__eyebrow {
+  display: inline-flex; align-items: center; gap: 14px;
+  margin-bottom: 18px;
+  font-size: 12px !important; font-weight: 700 !important;
+  letter-spacing: .28em; text-transform: uppercase;
+  line-height: 1.2 !important;
+  color: #d4520c !important;
+}
+.r2-perks__eyebrow::before, .r2-roles__eyebrow::before { content: ''; width: 40px; height: 2px; background: var(--r2-orange); }
+.r2-perks .r2-perks__title, .r2-roles .r2-roles__title {
+  margin: 0 !important;
+  max-width: 20ch;
+  font-family: var(--r2-font) !important;
+  font-weight: 700 !important;
+  font-size: clamp(28px, 3.6vw, 44px) !important;
+  line-height: 1.1 !important;
+  letter-spacing: -.02em !important;
+  text-transform: none !important;
+  color: var(--r2-navy-deep) !important;
+}
+.r2-perks__title em, .r2-roles__title em { font-style: normal; color: var(--r2-orange); }
+
+/* ---------- Perks ---------- */
+.r2-perks { font-family: var(--r2-font); background: var(--r2-white); padding: clamp(56px, 8vw, 104px) 0; }
+.r2-perks__wrap, .r2-roles__wrap, .r2-steps__wrap { max-width: var(--r2-container); margin: 0 auto; padding: 0 var(--r2-gutter); }
+.r2-perks__head { margin-bottom: clamp(28px, 4vw, 44px); }
+.r2-perks__grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.r2-perks__item {
+  padding: 28px 26px 30px;
+  border-radius: 18px;
+  background: #f5f6fb;
+  transition: background-color .3s ease, transform .3s var(--r2-ease), box-shadow .3s ease;
+}
+.r2-perks__item:hover { background: var(--r2-white); transform: translateY(-4px); box-shadow: 0 0 0 1px var(--r2-line), 0 24px 48px -28px rgba(14, 18, 51, .4); }
+.r2-perks__icon {
+  display: grid; place-items: center;
+  width: 52px; height: 52px;
+  margin-bottom: 28px;
+  border-radius: 14px;
+  background: var(--r2-navy-deep);
+  color: var(--r2-orange);
+}
+.r2-perks__icon svg { width: 26px; height: 26px; }
+.r2-perks .r2-perks__name {
+  margin: 0 0 10px !important;
+  font-family: var(--r2-font) !important;
+  font-size: 19px !important; font-weight: 700 !important;
+  line-height: 1.25 !important;
+  text-transform: none !important;
+  color: var(--r2-navy-deep) !important;
+}
+.r2-perks__item p { font-size: 15px !important; line-height: 1.65 !important; color: var(--r2-muted) !important; }
+
+/* ---------- Disciplines + openings ---------- */
+.r2-roles {
+  font-family: var(--r2-font);
+  background: #f5f6fb;
+  padding: clamp(56px, 8vw, 104px) 0;
+}
+.r2-roles__wrap { display: grid; grid-template-columns: 1.4fr 1fr; gap: clamp(32px, 5vw, 72px); align-items: start; }
+.r2-roles__title { margin-bottom: 28px !important; }
+.r2-roles .r2-roles__title { margin-bottom: 28px !important; }
+.r2-roles__chips { display: flex; flex-wrap: wrap; gap: 10px; }
+.r2-roles__chips li {
+  padding: 12px 18px;
+  border-radius: 999px;
+  background: var(--r2-white);
+  box-shadow: 0 0 0 1px var(--r2-line);
+  font-size: 15px; font-weight: 700;
+  color: var(--r2-navy-deep);
+}
+.r2-roles__open {
+  position: relative;
+  padding: clamp(28px, 3.5vw, 40px);
+  border-radius: 20px;
+  background: linear-gradient(160deg, var(--r2-navy) 0%, var(--r2-navy-deep) 75%);
+  color: var(--r2-white);
+  box-shadow: 0 30px 60px -30px rgba(14, 18, 51, .6);
+}
+.r2-roles__open-icon {
+  display: grid; place-items: center;
+  width: 52px; height: 52px;
+  margin-bottom: 24px;
+  border-radius: 14px;
+  background: var(--r2-orange);
+  color: var(--r2-ink);
+}
+.r2-roles__open-icon svg { width: 26px; height: 26px; }
+.r2-roles .r2-roles__open-title {
+  margin: 0 0 12px !important;
+  font-family: var(--r2-font) !important;
+  font-size: 24px !important; font-weight: 700 !important;
+  line-height: 1.2 !important;
+  text-transform: none !important;
+  color: var(--r2-white) !important;
+}
+.r2-roles__open p { margin-bottom: 24px; font-size: 16px !important; line-height: 1.65 !important; color: rgba(255, 255, 255, .78) !important; }
+.r2-roles__open-link {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding-bottom: 4px;
+  font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+  text-decoration: none;
+  color: var(--r2-white) !important;
+  border-bottom: 2px solid var(--r2-orange);
+}
+.r2-roles__open-link svg { width: 16px; height: 16px; transition: transform .25s var(--r2-ease); }
+.r2-roles__open-link:hover svg { transform: translateX(4px); }
+.r2-roles__open-link:focus-visible { outline: 2px solid var(--r2-orange); outline-offset: 4px; }
+
+/* ---------- Process ---------- */
+.r2-steps { font-family: var(--r2-font); background: var(--r2-white); padding: clamp(56px, 8vw, 96px) 0 clamp(24px, 3vw, 40px); }
+.r2-steps .r2-steps__title {
+  margin: 0 0 28px !important;
+  font-family: var(--r2-font) !important;
+  font-size: 13px !important; font-weight: 700 !important;
+  letter-spacing: .22em !important; text-transform: uppercase !important;
+  line-height: 1.2 !important;
+  color: var(--r2-navy) !important;
+}
+.r2-steps__list { display: grid; grid-template-columns: repeat(4, 1fr); counter-reset: none; border-top: 1px solid var(--r2-line); }
+.r2-steps__list li { position: relative; padding: 28px 24px 0 0; }
+.r2-steps__list li + li { padding-left: 24px; border-left: 1px solid var(--r2-line); }
+.r2-steps__list li::before {
+  content: ''; position: absolute; top: -1px; left: 0;
+  width: 48px; height: 2px; background: var(--r2-orange);
+}
+.r2-steps__list li + li::before { left: 24px; }
+.r2-steps__n { display: block; margin-bottom: 14px; font-size: 13px; font-weight: 700; letter-spacing: .16em; color: #d4520c; }
+.r2-steps__list h3 {
+  margin: 0 0 8px !important;
+  font-family: var(--r2-font) !important;
+  font-size: 20px !important; font-weight: 700 !important;
+  line-height: 1.25 !important;
+  text-transform: none !important;
+  color: var(--r2-navy-deep) !important;
+}
+.r2-steps__list p { font-size: 15px !important; line-height: 1.65 !important; color: var(--r2-muted) !important; }
+
+/* ---------- Application form (layout tweaks on top of r2-contact.css) ---------- */
+.r2-apply { padding-top: clamp(48px, 6vw, 80px); scroll-margin-top: var(--r2-nav-h-compact); }
+.r2-apply__wrap { grid-template-columns: minmax(0, 860px); justify-content: center; }
+.r2-apply .r2-contact__formcard { margin-top: 0; }
+.r2-apply .r2-contact__hint strong { color: var(--r2-navy-deep); }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1199px) {
+  .r2-perks__grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 991px) {
+  .r2-roles__wrap { grid-template-columns: 1fr; }
+  .r2-steps__list { grid-template-columns: repeat(2, 1fr); }
+  .r2-steps__list li:nth-child(3) { padding-left: 0; border-left: 0; }
+  .r2-steps__list li:nth-child(3)::before { left: 0; }
+  .r2-steps__list li:nth-child(n+3) { margin-top: 28px; border-top: 1px solid var(--r2-line); }
+}
+@media (max-width: 560px) {
+  .r2-perks__grid, .r2-steps__list { grid-template-columns: 1fr; }
+  .r2-steps__list li, .r2-steps__list li + li { padding: 24px 0; border-left: 0; margin-top: 0; }
+  .r2-steps__list li + li { border-top: 1px solid var(--r2-line); }
+  .r2-steps__list li + li::before { left: 0; }
+  .r2-careers__jump { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .r2-perks__item, .r2-roles__open-link svg { transition: none; }
+}

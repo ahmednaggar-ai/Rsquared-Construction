@@ -1,0 +1,143 @@
+/* ==========================================================================
+   Rsquared Construction — News & Media page
+   Featured reel (r2-reel) + Egypt video grid (r2-vids, r2-vid).
+   Uses tokens from r2-header.css; project updates reuse r2-news.css.
+   ========================================================================== */
+
+.r2-reel, .r2-reel *, .r2-vids, .r2-vids * { box-sizing: border-box; }
+.r2-reel p, .r2-vids p { margin: 0; font-family: var(--r2-font) !important; font-weight: 400 !important; }
+.r2-vids ul { list-style: none; margin: 0; padding: 0; }
+.r2-vids :where(li) { margin: 0; padding: 0; }
+.r2-vids button { font: inherit; color: inherit; background: none; border: 0; padding: 0; margin: 0; cursor: pointer; box-shadow: none; }
+
+/* Shared heading bits */
+.r2-reel p.r2-reel__eyebrow, .r2-vids p.r2-vids__eyebrow {
+  display: inline-flex; align-items: center; gap: 14px;
+  margin-bottom: 18px;
+  font-size: 12px !important; font-weight: 700 !important;
+  letter-spacing: .28em; text-transform: uppercase;
+  line-height: 1.2 !important;
+  color: #d4520c !important;
+}
+.r2-reel__eyebrow::before, .r2-vids__eyebrow::before { content: ''; width: 40px; height: 2px; background: var(--r2-orange); }
+.r2-reel .r2-reel__title, .r2-vids .r2-vids__title {
+  margin: 0 0 18px !important;
+  font-family: var(--r2-font) !important;
+  font-weight: 700 !important;
+  font-size: clamp(28px, 3.6vw, 44px) !important;
+  line-height: 1.1 !important;
+  letter-spacing: -.02em !important;
+  text-transform: none !important;
+  color: var(--r2-navy-deep) !important;
+}
+.r2-reel__title em, .r2-vids__title em { font-style: normal; color: var(--r2-orange); }
+
+/* ---------- Featured reel ---------- */
+.r2-reel { font-family: var(--r2-font); background: var(--r2-white); padding: 0 0 clamp(24px, 4vw, 40px); }
+.r2-reel__wrap {
+  max-width: var(--r2-container); margin: 0 auto; padding: 0 var(--r2-gutter);
+  display: grid; grid-template-columns: 1.5fr 1fr; gap: clamp(32px, 5vw, 72px); align-items: end;
+}
+.r2-reel__video {
+  position: relative; z-index: 1;
+  margin-top: clamp(-64px, -5vw, -40px);
+  overflow: hidden;
+  border-radius: 18px;
+  background: #000;
+  box-shadow: 0 30px 60px -30px rgba(14, 18, 51, .6);
+}
+.r2-reel__video video { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: #000; }
+.r2-reel__text { padding-bottom: 12px; }
+.r2-reel__text p:not(.r2-reel__eyebrow) { margin-bottom: 28px; font-size: 17px !important; line-height: 1.7 !important; color: var(--r2-muted) !important; }
+.r2-reel .r2-btn { padding: 17px 28px; }
+
+/* Project updates on this page sit on a white background like the homepage */
+.r2-news--page { padding-top: clamp(48px, 6vw, 80px); }
+
+/* ---------- Egypt in focus ---------- */
+.r2-vids { font-family: var(--r2-font); color: var(--r2-ink); background: #f5f6fb; padding: clamp(56px, 8vw, 104px) 0; }
+.r2-vids__wrap { max-width: var(--r2-container); margin: 0 auto; padding: 0 var(--r2-gutter); }
+.r2-vids__head {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 16px 64px; align-items: end;
+  margin-bottom: clamp(28px, 4vw, 44px);
+}
+.r2-vids__head .r2-vids__title { margin-bottom: 0 !important; }
+.r2-vids p.r2-vids__note { font-size: 14px !important; line-height: 1.65 !important; color: var(--r2-muted) !important; }
+
+.r2-vids__grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+.r2-vid {
+  display: flex; flex-direction: column;
+  overflow: hidden;
+  border-radius: 18px;
+  background: var(--r2-white);
+  box-shadow: 0 0 0 1px var(--r2-line);
+}
+.r2-vid__player { position: relative; aspect-ratio: 16 / 9; background: #000; overflow: hidden; }
+.r2-vid__player img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; opacity: .9; transition: transform .6s var(--r2-ease), opacity .3s ease; }
+.r2-vid__player:hover img { transform: scale(1.04); opacity: 1; }
+.r2-vid__player iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.r2-vid__player::after { /* darken for button contrast */
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(180deg, rgba(14, 18, 51, .05), rgba(14, 18, 51, .45));
+}
+.r2-vid__player.is-playing::after { display: none; }
+.r2-vids .r2-vid__play {
+  position: absolute; inset: 0; z-index: 2;
+  display: grid; place-items: center;
+}
+.r2-vid__play svg {
+  width: 72px; height: 72px; padding: 22px 20px 22px 24px;
+  border-radius: 50%;
+  background: var(--r2-orange);
+  color: var(--r2-ink);
+  box-shadow: 0 12px 30px -8px rgba(0, 0, 0, .5);
+  transition: transform .25s var(--r2-ease);
+}
+.r2-vid__player:hover .r2-vid__play svg { transform: scale(1.08); }
+.r2-vids .r2-vid__play:focus-visible { outline: none; }
+.r2-vids .r2-vid__play:focus-visible svg { outline: 3px solid var(--r2-white); outline-offset: 4px; }
+.r2-vid__flag {
+  position: absolute; top: 14px; left: 14px; z-index: 3;
+  padding: 6px 11px;
+  border-radius: 999px;
+  background: var(--r2-navy-deep);
+  font-size: 10px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+  color: var(--r2-white);
+  pointer-events: none;
+}
+
+.r2-vid__body { display: flex; flex-direction: column; gap: 8px; padding: 22px 24px 24px; }
+.r2-vids .r2-vid__title {
+  margin: 0 !important;
+  font-family: var(--r2-font) !important;
+  font-size: 18px !important; font-weight: 700 !important;
+  line-height: 1.35 !important;
+  text-transform: none !important;
+  color: var(--r2-navy-deep) !important;
+}
+.r2-vids p.r2-vid__ar {
+  font-family: 'Segoe UI', Tahoma, 'Noto Naskh Arabic', sans-serif !important;
+  font-size: 14px !important; line-height: 1.6 !important;
+  color: var(--r2-muted) !important;
+  text-align: right;
+}
+.r2-vids p.r2-vid__src {
+  margin-top: auto; padding-top: 10px;
+  font-size: 12px !important; letter-spacing: .06em;
+  color: var(--r2-muted) !important;
+}
+.r2-vid__src a { color: var(--r2-navy) !important; font-weight: 700; text-decoration: none; border-bottom: 1px solid var(--r2-orange); }
+.r2-vid__src a:hover { color: #d4520c !important; }
+.r2-vid__src a:focus-visible { outline: 2px solid var(--r2-orange); outline-offset: 3px; }
+
+@media (max-width: 991px) {
+  .r2-reel__wrap { grid-template-columns: 1fr; }
+  .r2-vids__head { grid-template-columns: 1fr; }
+}
+@media (max-width: 680px) {
+  .r2-vids__grid { grid-template-columns: 1fr; }
+  .r2-vid__play svg { width: 60px; height: 60px; padding: 18px 16px 18px 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .r2-vid__player img, .r2-vid__play svg { transition: none; }
+}

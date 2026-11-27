@@ -16,7 +16,7 @@
 }
 .r2-news a { text-decoration: none; }
 .r2-news ul { list-style: none; margin: 0; padding: 0; }
-.r2-news li { margin: 0; padding: 0; }
+.r2-news :where(li) { margin: 0; padding: 0; }
 /* The legacy theme forces p{color:#333 !important; font-family:sans-serif !important; ...} */
 .r2-news p { margin: 0; font-family: var(--r2-font) !important; font-weight: 400 !important; }
 

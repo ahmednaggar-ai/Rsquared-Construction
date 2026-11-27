@@ -16,7 +16,7 @@
   padding: clamp(64px, 9vw, 112px) 0;
 }
 .r2-stats ul { list-style: none; margin: 0; padding: 0; }
-.r2-stats li { margin: 0; padding: 0; }
+.r2-stats :where(li) { margin: 0; padding: 0; }
 /* The legacy theme forces p{color:#333 !important; font-family:sans-serif !important; ...} */
 .r2-stats p { margin: 0; font-family: var(--r2-font) !important; }
 
