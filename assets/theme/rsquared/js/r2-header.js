@@ -8,6 +8,27 @@
   var hero = document.querySelector('.r2-hero');
   if (hero) initHero(hero);
 
+  /* "Years since" figures that must never go stale */
+  document.querySelectorAll('[data-r2-years-since]').forEach(function (el) {
+    el.textContent = new Date().getFullYear() - parseInt(el.getAttribute('data-r2-years-since'), 10);
+  });
+
+  var stats = document.querySelector('.r2-stats');
+  if (stats) initStats(stats);
+
+  /* Footer: current year + back to top */
+  var year = document.querySelector('[data-r2-year]');
+  if (year) year.textContent = new Date().getFullYear();
+  var toTop = document.querySelector('.r2-footer__top');
+  if (toTop) {
+    toTop.addEventListener('click', function () {
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+      var brand = document.querySelector('.r2-nav__brand');
+      if (brand) brand.focus({ preventScroll: true });
+    });
+  }
+
   function initNav(nav) {
     var toggle = nav.querySelector('.r2-nav__toggle');
     var panel = nav.querySelector('.r2-nav__panel');
@@ -85,34 +106,131 @@
     });
   }
 
-  function initHero(hero) {
-    var video = hero.querySelector('video');
-    var control = hero.querySelector('.r2-hero__control');
-    if (!video || !control) return;
-    var label = control.querySelector('span');
+  function initStats(section) {
+    var nums = section.querySelectorAll('.r2-stats__num');
+    var year = new Date().getFullYear();
+    var fmt = function (n) { return n.toLocaleString('en-US'); };
 
-    function sync() {
-      var paused = video.paused;
+    /* Final values are in the HTML; recompute "years" so it never goes stale */
+    nums.forEach(function (el) {
+      var since = el.getAttribute('data-r2-since');
+      var target = since ? year - parseInt(since, 10) : parseInt(el.getAttribute('data-r2-count'), 10);
+      el.setAttribute('data-r2-target', target);
+      el.textContent = fmt(target);
+      var item = el.closest('.r2-stats__item');
+      var sr = item && item.querySelector('.r2-visually-hidden');
+      if (since && sr) sr.textContent = target + '+ Years of experience';
+    });
+
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce || !('IntersectionObserver' in window)) {
+      section.classList.add('is-visible');
+      return;
+    }
+
+    function countUp() {
+      var duration = 1800;
+      var start = null;
+      function frame(t) {
+        if (start === null) start = t;
+        var p = Math.min(1, (t - start) / duration);
+        var eased = 1 - Math.pow(1 - p, 3);
+        nums.forEach(function (el) {
+          var target = +el.getAttribute('data-r2-target');
+          el.textContent = fmt(Math.round(target * eased));
+        });
+        if (p < 1) requestAnimationFrame(frame);
+      }
+      nums.forEach(function (el) { el.textContent = '0'; });
+      requestAnimationFrame(frame);
+    }
+
+    var io = new IntersectionObserver(function (entries) {
+      if (!entries[0].isIntersecting) return;
+      io.disconnect();
+      section.classList.add('is-visible');
+      countUp();
+    }, { threshold: 0.35 });
+    io.observe(section);
+  }
+
+  function initHero(hero) {
+    var slides = hero.querySelectorAll('.r2-hero__slide');
+    var control = hero.querySelector('.r2-hero__control');
+    if (slides.length < 2 || !control) return;
+
+    var INTERVAL = 6000;
+    var label = control.querySelector('span');
+    var bar = hero.querySelector('.r2-hero__progress i');
+    var current = hero.querySelector('[data-r2-current]');
+    var total = hero.querySelector('[data-r2-total]');
+    var index = 0;
+    var timer = null;
+    var startedAt = 0;
+    var remaining = INTERVAL;
+    var userPaused = false;
+
+    hero.style.setProperty('--r2-slide-ms', INTERVAL + 'ms');
+    if (total) total.textContent = pad(slides.length);
+
+    function pad(n) { return (n < 10 ? '0' : '') + n; }
+
+    function restartBar() {
+      if (!bar) return;
+      bar.classList.remove('is-running');
+      void bar.offsetWidth; // reflow so the animation restarts
+      bar.classList.add('is-running');
+    }
+
+    function show(i) {
+      slides[index].classList.remove('is-active');
+      index = (i + slides.length) % slides.length;
+      slides[index].classList.add('is-active');
+      if (current) current.textContent = pad(index + 1);
+      restartBar();
+    }
+
+    function schedule(ms) {
+      clearTimeout(timer);
+      startedAt = Date.now();
+      remaining = ms;
+      timer = setTimeout(function () {
+        show(index + 1);
+        schedule(INTERVAL);
+      }, ms);
+    }
+
+    function setPaused(paused) {
       hero.classList.toggle('is-paused', paused);
       control.setAttribute('aria-pressed', String(paused));
-      if (label) label.textContent = paused ? 'Play video' : 'Pause video';
-      control.setAttribute('aria-label', paused ? 'Play background video' : 'Pause background video');
+      control.setAttribute('aria-label', paused ? 'Play slideshow' : 'Pause slideshow');
+      if (label) label.textContent = paused ? 'Play' : 'Pause';
+      if (paused) {
+        clearTimeout(timer);
+        remaining = Math.max(0, remaining - (Date.now() - startedAt));
+      } else {
+        schedule(remaining || INTERVAL);
+      }
     }
 
-    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
-    if (reduce.matches) {
-      video.removeAttribute('autoplay');
-      video.pause();
-    } else {
-      var p = video.play();
-      if (p && p.catch) p.catch(function () { /* autoplay blocked: poster stays */ });
-    }
-
-    video.addEventListener('play', sync);
-    video.addEventListener('pause', sync);
     control.addEventListener('click', function () {
-      if (video.paused) video.play(); else video.pause();
+      userPaused = !hero.classList.contains('is-paused');
+      setPaused(userPaused);
     });
-    sync();
+
+    /* Don't burn cycles while the tab is hidden */
+    document.addEventListener('visibilitychange', function () {
+      if (userPaused) return;
+      setPaused(document.hidden);
+    });
+
+    /* Reduced motion: start paused on the first slide, user can still play */
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      userPaused = true;
+      setPaused(true);
+    } else {
+      restartBar();
+      schedule(INTERVAL);
+    }
   }
 })();

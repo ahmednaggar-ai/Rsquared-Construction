@@ -1,0 +1,163 @@
+/* ==========================================================================
+   Rsquared Construction — Latest news & events (r2-news)
+   Uses the tokens + font declared in r2-header.css.
+   ========================================================================== */
+
+/* Every homepage section now carries its own spacing, so drop the legacy
+   wrapper padding (this stylesheet is only loaded on the homepage). */
+#content .content-wrap { padding: 0; }
+
+.r2-news, .r2-news * { box-sizing: border-box; }
+.r2-news {
+  font-family: var(--r2-font);
+  color: var(--r2-ink);
+  background: var(--r2-white);
+  padding: clamp(64px, 9vw, 112px) 0;
+}
+.r2-news a { text-decoration: none; }
+.r2-news ul { list-style: none; margin: 0; padding: 0; }
+.r2-news li { margin: 0; padding: 0; }
+/* The legacy theme forces p{color:#333 !important; font-family:sans-serif !important; ...} */
+.r2-news p { margin: 0; font-family: var(--r2-font) !important; font-weight: 400 !important; }
+
+.r2-news__wrap { max-width: var(--r2-container); margin: 0 auto; padding: 0 var(--r2-gutter); }
+
+/* ---------- Header ---------- */
+.r2-news__head {
+  display: flex; align-items: flex-end; justify-content: space-between; gap: 24px 48px; flex-wrap: wrap;
+  margin-bottom: clamp(32px, 5vw, 52px);
+}
+.r2-news p.r2-news__eyebrow {
+  display: inline-flex; align-items: center; gap: 14px;
+  margin-bottom: 20px;
+  font-size: 12px !important; font-weight: 700 !important;
+  letter-spacing: .28em; text-transform: uppercase;
+  line-height: 1.2 !important;
+  color: #d4520c !important;
+}
+.r2-news__eyebrow::before { content: ''; width: 40px; height: 2px; background: var(--r2-orange); }
+.r2-news .r2-news__heading {
+  margin: 0 !important;
+  font-family: var(--r2-font) !important;
+  font-weight: 700 !important;
+  font-size: clamp(30px, 4vw, 50px) !important;
+  line-height: 1.05 !important;
+  letter-spacing: -.02em !important;
+  text-transform: none !important;
+  color: var(--r2-navy-deep) !important;
+}
+.r2-news__heading em { font-style: normal; color: var(--r2-orange); }
+.r2-news__all {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding-bottom: 4px;
+  font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+  color: var(--r2-navy) !important;
+  border-bottom: 2px solid var(--r2-orange);
+}
+.r2-news__all svg { width: 16px; height: 16px; transition: transform .25s var(--r2-ease); }
+.r2-news__all:hover svg { transform: translateX(4px); }
+.r2-news__all:focus-visible { outline: 2px solid var(--r2-orange); outline-offset: 4px; }
+
+/* ---------- Grid: one featured story + two compact ones ---------- */
+.r2-news__grid {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 20px;
+}
+.r2-news__item--feature { grid-row: 1 / 3; }
+
+.r2-news__card {
+  position: relative;
+  display: grid;
+  grid-template-columns: 44% 1fr;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 16px;
+  background: #f5f6fb;
+  transition: box-shadow .3s ease, transform .3s var(--r2-ease);
+}
+.r2-news__item--feature .r2-news__card { grid-template-columns: 1fr; grid-template-rows: minmax(260px, 1fr) auto; }
+.r2-news__card:hover { box-shadow: 0 24px 48px -24px rgba(14, 18, 51, .35); transform: translateY(-3px); }
+.r2-news__card:focus-within { box-shadow: 0 0 0 3px var(--r2-orange); }
+
+.r2-news__media { position: relative; overflow: hidden; min-height: 180px; }
+.r2-news__media img {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%; max-width: none;
+  object-fit: cover;
+  transition: transform .8s var(--r2-ease);
+}
+.r2-news__card:hover .r2-news__media img { transform: scale(1.05); }
+
+.r2-news__date {
+  position: absolute; top: 16px; left: 16px;
+  display: flex; flex-direction: column; align-items: center;
+  min-width: 58px;
+  padding: 8px 10px 9px;
+  border-radius: 10px;
+  background: var(--r2-white);
+  box-shadow: 0 8px 20px -8px rgba(14, 18, 51, .4);
+  font-size: 10px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+  color: var(--r2-muted);
+  line-height: 1.2;
+}
+.r2-news__date b { font-size: 24px; letter-spacing: -.02em; color: var(--r2-navy-deep); line-height: 1; margin-bottom: 3px; }
+
+.r2-news__body { display: flex; flex-direction: column; gap: 10px; padding: 24px 26px; }
+.r2-news__item--feature .r2-news__body { padding: 28px 32px 32px; }
+
+.r2-news p.r2-news__meta {
+  display: flex; flex-wrap: wrap; gap: 8px;
+  font-size: 11px !important; font-weight: 700 !important;
+  letter-spacing: .14em; text-transform: uppercase;
+  color: var(--r2-navy) !important;
+  line-height: 1 !important;
+}
+.r2-news__meta span { padding: 6px 10px; border-radius: 999px; background: var(--r2-white); box-shadow: 0 0 0 1px var(--r2-line); }
+.r2-news__meta span + span { color: #d4520c; }
+
+.r2-news .r2-news__title {
+  margin: 4px 0 0 !important;
+  font-family: var(--r2-font) !important;
+  font-weight: 700 !important;
+  font-size: 18px !important;
+  line-height: 1.3 !important;
+  letter-spacing: -.005em !important;
+  text-transform: none !important;
+}
+.r2-news__item--feature .r2-news__title { font-size: clamp(22px, 2.2vw, 28px) !important; }
+.r2-news__title a { color: var(--r2-navy-deep) !important; }
+.r2-news__title a::after { content: ''; position: absolute; inset: 0; } /* whole card is the link */
+.r2-news__title a:focus-visible { outline: none; }
+
+.r2-news p.r2-news__ar {
+  font-family: 'Segoe UI', Tahoma, 'Noto Naskh Arabic', sans-serif !important;
+  font-size: 14px !important; line-height: 1.6 !important;
+  color: var(--r2-muted) !important;
+  text-align: right;
+}
+
+.r2-news__more {
+  display: inline-flex; align-items: center; gap: 8px;
+  margin-top: auto; padding-top: 6px;
+  font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+  color: var(--r2-navy);
+}
+.r2-news__more svg { width: 15px; height: 15px; color: var(--r2-orange); transition: transform .25s var(--r2-ease); }
+.r2-news__card:hover .r2-news__more svg { transform: translateX(4px); }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 991px) {
+  .r2-news__grid { grid-template-columns: 1fr; grid-template-rows: none; }
+  .r2-news__item--feature { grid-row: auto; }
+  .r2-news__item--feature .r2-news__card { grid-template-rows: 300px auto; }
+}
+@media (max-width: 600px) {
+  .r2-news__card { grid-template-columns: 1fr; grid-template-rows: 200px auto; }
+  .r2-news__item--feature .r2-news__card { grid-template-rows: 220px auto; }
+  .r2-news__body, .r2-news__item--feature .r2-news__body { padding: 20px 22px 24px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .r2-news__card, .r2-news img, .r2-news svg { transition: none !important; }
+}

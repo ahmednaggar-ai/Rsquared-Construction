@@ -40,6 +40,9 @@
 .r2-nav, .r2-nav *, .r2-hero, .r2-hero * { box-sizing: border-box; }
 .r2-nav ul, .r2-nav li { list-style: none; margin: 0; padding: 0; }
 .r2-nav a, .r2-hero a { text-decoration: none; }
+/* The legacy theme forces p{font-family:sans-serif !important; font-weight:500 !important} */
+.r2-hero p { font-family: var(--r2-font) !important; font-weight: 400 !important; }
+.r2-hero p.r2-hero__eyebrow { font-weight: 700 !important; }
 .r2-nav button, .r2-hero button {
   font: inherit; color: inherit; background: none; border: 0; padding: 0; margin: 0;
   cursor: pointer; line-height: inherit; box-shadow: none; letter-spacing: inherit;
@@ -335,14 +338,24 @@
   background: var(--r2-navy-deep) url('../../../media/files/projects/62.jpg') center / cover no-repeat;
 }
 .r2-hero__media { position: absolute; inset: 0; z-index: -2; }
-.r2-hero__video {
+/* Crossfading slideshow with a slow push-in on the active slide */
+.r2-hero__slide {
+  position: absolute; inset: 0;
   width: 100%; height: 100%;
+  max-width: none;
   object-fit: cover;
   display: block;
-  transform: scale(1.04);
-  animation: r2-hero-zoom 14s var(--r2-ease) forwards;
+  opacity: 0;
+  transform: scale(1.08);
+  transition: opacity 1.4s ease, transform 0s linear 1.4s;
+  will-change: opacity, transform;
 }
-@keyframes r2-hero-zoom { to { transform: scale(1); } }
+.r2-hero__slide.is-active {
+  opacity: 1;
+  transform: scale(1);
+  transition: opacity 1.4s ease, transform 9s linear;
+}
+.r2-hero.is-paused .r2-hero__slide.is-active { transition: opacity 1.4s ease; }
 
 .r2-hero__shade {
   position: absolute; inset: 0; z-index: -1;
@@ -450,6 +463,31 @@
 .r2-hero__sectors li + li { padding-left: 20px; border-left: 1px solid rgba(255, 255, 255, .12); }
 .r2-hero__sectors b { font-weight: 700; color: var(--r2-orange); font-size: 12px; letter-spacing: .08em; }
 
+.r2-hero__pager {
+  display: flex; align-items: center; gap: 14px;
+  padding: 0 24px;
+  border-left: 1px solid rgba(255, 255, 255, .12);
+  font-size: 12px; letter-spacing: .14em;
+  color: rgba(255, 255, 255, .6);
+  white-space: nowrap;
+}
+.r2-hero__count b { color: var(--r2-white); font-weight: 700; }
+.r2-hero__progress {
+  position: relative;
+  width: 72px; height: 2px;
+  background: rgba(255, 255, 255, .2);
+  overflow: hidden;
+}
+.r2-hero__progress i {
+  position: absolute; inset: 0;
+  background: var(--r2-orange);
+  transform-origin: left;
+  transform: scaleX(0);
+}
+.r2-hero__progress i.is-running { animation: r2-progress var(--r2-slide-ms, 6000ms) linear forwards; }
+.r2-hero.is-paused .r2-hero__progress i { animation-play-state: paused; }
+@keyframes r2-progress { to { transform: scaleX(1); } }
+
 .r2-hero__control {
   display: flex; align-items: center; gap: 10px;
   padding-left: 24px !important;
@@ -477,7 +515,7 @@
   .r2-hero { min-height: 600px; max-height: none; height: auto; }
   .r2-hero__content { padding-top: calc(var(--r2-nav-h) + 72px); }
   .r2-hero__actions .r2-btn { flex: 1 1 100%; }
-  .r2-hero__control span { display: none; }
+  .r2-hero__control span, .r2-hero__pager { display: none; }
   .r2-hero__control { padding-left: 16px !important; }
 }
 
@@ -487,5 +525,5 @@
     animation: none !important;
     transition-duration: .01ms !important;
   }
-  .r2-hero__video { transform: none; }
+  .r2-hero__slide, .r2-hero__slide.is-active { transform: none; }
 }
