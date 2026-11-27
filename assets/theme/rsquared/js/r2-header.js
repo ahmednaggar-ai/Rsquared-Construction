@@ -2,6 +2,8 @@
 (function () {
   'use strict';
 
+  initLoader();
+
   var nav = document.getElementById('r2-nav');
   if (nav) initNav(nav);
 
@@ -27,6 +29,43 @@
       var brand = document.querySelector('.r2-nav__brand');
       if (brand) brand.focus({ preventScroll: true });
     });
+  }
+
+  /* Page loader: lift once the page has loaded. The first page of a visit
+     shows the brand reveal for at least MIN_FIRST ms so it never flashes. */
+  function initLoader() {
+    var root = document.documentElement;
+    var loader = document.getElementById('r2-loader');
+    if (!loader) { root.classList.remove('r2-is-loading'); return; }
+
+    var MIN_FIRST = 1300;
+    var returning = root.classList.contains('r2-return');
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var finished = false;
+
+    function finish() {
+      if (finished) return;
+      finished = true;
+      loader.classList.add('is-done');
+      root.classList.remove('r2-is-loading');
+      try { sessionStorage.setItem('r2-seen', '1'); } catch (e) { /* private mode */ }
+      setTimeout(function () { if (loader.parentNode) loader.parentNode.removeChild(loader); }, 1000);
+    }
+
+    function whenLoaded() {
+      var elapsed = window.performance && performance.now ? performance.now() : MIN_FIRST;
+      var wait = returning || reduce ? 0 : Math.max(0, MIN_FIRST - elapsed);
+      setTimeout(finish, wait);
+    }
+
+    if (document.readyState === 'complete') whenLoaded();
+    else window.addEventListener('load', whenLoaded);
+
+    /* Don't let one slow asset (e.g. a large video) hold the page hostage */
+    setTimeout(finish, 6000);
+
+    /* Back/forward cache: never show a stale loader */
+    window.addEventListener('pageshow', function (e) { if (e.persisted) finish(); });
   }
 
   function initNav(nav) {
